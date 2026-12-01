@@ -1,0 +1,96 @@
+{
+  "prova": "Avaliação de Matemática — 7º ano — Números inteiros e equações",
+  "aluno": "Aluno de demonstração",
+  "questoes": [
+    {
+      "numero": 1,
+      "enunciado": "Calcule (-8) + 5",
+      "resposta_esperada": "-3",
+      "resposta_aluno": "-13",
+      "correta": false,
+      "tipo_erro": "sinal",
+      "explicacao": "Somou os valores absolutos e manteve o sinal negativo, em vez de subtrair 8 - 5."
+    },
+    {
+      "numero": 2,
+      "enunciado": "Calcule (-4) × (-6)",
+      "resposta_esperada": "24",
+      "resposta_aluno": "-24",
+      "correta": false,
+      "tipo_erro": "sinal",
+      "explicacao": "Multiplicou corretamente, mas aplicou sinal negativo: menos vezes menos dá mais."
+    },
+    {
+      "numero": 3,
+      "enunciado": "Calcule 3 - (-7)",
+      "resposta_esperada": "10",
+      "resposta_aluno": "10",
+      "correta": true,
+      "tipo_erro": null,
+      "explicacao": null
+    },
+    {
+      "numero": 4,
+      "enunciado": "Resolva x + 9 = 4",
+      "resposta_esperada": "x = -5",
+      "resposta_aluno": "x = 13",
+      "correta": false,
+      "tipo_erro": "procedimento",
+      "explicacao": "Passou o 9 para o outro lado somando, sem inverter a operação (fez 4 + 9)."
+    },
+    {
+      "numero": 5,
+      "enunciado": "Resolva 3x = 21",
+      "resposta_esperada": "x = 7",
+      "resposta_aluno": "x = 7",
+      "correta": true,
+      "tipo_erro": null,
+      "explicacao": null
+    },
+    {
+      "numero": 6,
+      "enunciado": "Resolva 2x + 5 = 17",
+      "resposta_esperada": "x = 6",
+      "resposta_aluno": "x = 11",
+      "correta": false,
+      "tipo_erro": "procedimento",
+      "explicacao": "Fez 2x = 17 + 5 = 22: passou o 5 sem inverter a operação. A divisão por 2 está certa."
+    },
+    {
+      "numero": 7,
+      "enunciado": "Uma camiseta custava R$ 40 e teve desconto de R$ 12. Quanto passou a custar?",
+      "resposta_esperada": "R$ 28",
+      "resposta_aluno": "R$ 52",
+      "correta": false,
+      "tipo_erro": "interpretacao",
+      "explicacao": "Somou 40 + 12: não associou a palavra \"desconto\" a uma subtração."
+    },
+    {
+      "numero": 8,
+      "enunciado": "Calcule 15% de 200",
+      "resposta_esperada": "30",
+      "resposta_aluno": "30",
+      "correta": true,
+      "tipo_erro": null,
+      "explicacao": null
+    },
+    {
+      "numero": 9,
+      "enunciado": "Calcule 2 + 3 × 4",
+      "resposta_esperada": "14",
+      "resposta_aluno": "20",
+      "correta": false,
+      "tipo_erro": "conceito",
+      "explicacao": "Resolveu da esquerda para a direita (2 + 3 = 5, 5 × 4 = 20), ignorando que a multiplicação vem antes."
+    },
+    {
+      "numero": 10,
+      "enunciado": "A temperatura era -3 °C e subiu 8 °C. Qual é a nova temperatura?",
+      "resposta_esperada": "5 °C",
+      "resposta_aluno": null,
+      "correta": false,
+      "tipo_erro": "em_branco",
+      "explicacao": "Questão deixada em branco."
+    }
+  ]
+}
