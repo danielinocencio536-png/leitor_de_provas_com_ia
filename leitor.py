@@ -1,15 +1,15 @@
-"""Leitura de uma prova corrigida.
+"""Leitura das provas corrigidas de uma turma.
 
-Por enquanto devolve as respostas simuladas de respostas_demo.json.
-Quando houver crédito na API, só o corpo de ler_prova() muda: o formato
-devolvido continua o mesmo, então o resto do app não precisa mexer.
+Por enquanto devolve as respostas simuladas de turma_demo.json (6 alunos).
+Quando houver crédito na API, só o corpo de ler_prova() e ler_turma() muda:
+o formato devolvido continua o mesmo, então o resto do app não precisa mexer.
 """
 
 import json
 import sys
 from pathlib import Path
 
-ARQUIVO_DEMO = Path(__file__).parent / "respostas_demo.json"
+ARQUIVO_DEMO = Path(__file__).parent / "turma_demo.json"
 
 TIPOS_ERRO = {
     "sinal": "Regra de sinais",
@@ -21,14 +21,24 @@ TIPOS_ERRO = {
 }
 
 
-def ler_prova(caminho_imagem=None) -> dict:
+def ler_prova(imagem=None) -> dict:
     """Lê uma prova e classifica o erro de cada questão.
 
-    Hoje ignora a imagem e devolve a prova de demonstração.
+    Hoje ignora a imagem e devolve a prova do primeiro aluno de demonstração.
     """
-    dados = json.loads(ARQUIVO_DEMO.read_text(encoding="utf-8"))
-    validar(dados)
-    return dados
+    return ler_turma()[0]
+
+
+def ler_turma(imagens=None) -> list[dict]:
+    """Lê as provas de uma turma, uma por imagem.
+
+    Hoje ignora as imagens e devolve a turma de demonstração.
+    Com a API, vira: [ler_prova(imagem) for imagem in imagens].
+    """
+    provas = json.loads(ARQUIVO_DEMO.read_text(encoding="utf-8"))["provas"]
+    for prova in provas:
+        validar(prova)
+    return provas
 
 
 def validar(dados: dict) -> None:
@@ -55,9 +65,8 @@ def validar(dados: dict) -> None:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    prova = ler_prova()
-    erradas = [q for q in prova["questoes"] if not q["correta"]]
-    print(f"{prova['prova']} — {prova['aluno']}")
-    print(f"{len(erradas)} erros em {len(prova['questoes'])} questões:")
-    for q in erradas:
-        print(f"  Q{q['numero']}: {TIPOS_ERRO[q['tipo_erro']]}")
+    for prova in ler_turma():
+        erradas = [q for q in prova["questoes"] if not q["correta"]]
+        print(f"{prova['aluno']}: {len(erradas)} erros em {len(prova['questoes'])} questões")
+        for q in erradas:
+            print(f"  Q{q['numero']}: {TIPOS_ERRO[q['tipo_erro']]}")
