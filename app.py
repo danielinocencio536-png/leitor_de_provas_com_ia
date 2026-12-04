@@ -22,6 +22,7 @@ if st.button("Ler provas", type="primary"):
     try:
         st.session_state["turma"] = ler_turma(fotos)
     except ValueError as erro:
+        st.session_state.pop("turma", None)
         st.error(f"A leitura veio num formato inesperado: {erro}")
 
 turma = st.session_state.get("turma")
@@ -78,8 +79,8 @@ else:
 # ---------------------------------------------------------------- Aluno
 st.divider()
 st.header("Prova de um aluno")
-nomes = [p["aluno"] for p in turma]
-prova = turma[nomes.index(st.selectbox("Aluno", nomes))]
+indice = st.selectbox("Aluno", range(len(turma)), format_func=lambda i: turma[i]["aluno"])
+prova = turma[indice]
 
 questoes = prova["questoes"]
 erradas = [q for q in questoes if not q["correta"]]

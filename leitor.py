@@ -1,8 +1,9 @@
 """Leitura das provas corrigidas de uma turma.
 
 Por enquanto devolve as respostas simuladas de turma_demo.json (6 alunos).
-Quando houver crédito na API, só o corpo de ler_prova() e ler_turma() muda:
-o formato devolvido continua o mesmo, então o resto do app não precisa mexer.
+Quando houver crédito na API, só o corpo de ler_turma() muda (ela passa a
+ler cada foto pela API): o formato devolvido continua o mesmo, então o resto
+do app não precisa mexer.
 """
 
 import json
@@ -21,19 +22,10 @@ TIPOS_ERRO = {
 }
 
 
-def ler_prova(imagem=None) -> dict:
-    """Lê uma prova e classifica o erro de cada questão.
-
-    Hoje ignora a imagem e devolve a prova do primeiro aluno de demonstração.
-    """
-    return ler_turma()[0]
-
-
 def ler_turma(imagens=None) -> list[dict]:
     """Lê as provas de uma turma, uma por imagem.
 
     Hoje ignora as imagens e devolve a turma de demonstração.
-    Com a API, vira: [ler_prova(imagem) for imagem in imagens].
     """
     provas = json.loads(ARQUIVO_DEMO.read_text(encoding="utf-8"))["provas"]
     for prova in provas:
