@@ -1,0 +1,9 @@
+# Cores separadas para o tema claro e o escuro: assim o seletor
+# Sistema / Claro / Escuro do menu continua funcionando.
+[theme.light]
+primaryColor = "#2F6FDE"
+baseRadius = "medium"
+
+[theme.dark]
+primaryColor = "#5B8FEA"
+baseRadius = "medium"
